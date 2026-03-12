@@ -201,7 +201,8 @@ static void Task_BattleStart(u8 taskId)
         {
             HelpSystem_Enable();
             CleanupOverworldWindowsAndTilemaps();
-            SetMainCallback2(CB2_InitBattle);
+            /* SetMainCallback2(CB2_InitBattle); */
+	    SetMainCallback2(CB2_InitMyBattleTest);
             RestartWildEncounterImmunitySteps();
             ClearPoisonStepCounter();
             DestroyTask(taskId);
