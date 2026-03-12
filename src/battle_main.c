@@ -107,6 +107,8 @@ static void FreeResetData_ReturnToOvOrDoEvolutions(void);
 static void ReturnFromBattleToOverworld(void);
 static void TryEvolvePokemon(void);
 static void WaitForEvoSceneToFinish(void);
+static void CB2_InitMyBattleTest(void);
+static void CB2_MyBattleTest(void);
 
 EWRAM_DATA u16 gBattle_BG0_X = 0;
 EWRAM_DATA u16 gBattle_BG0_Y = 0;
@@ -609,6 +611,32 @@ const u8 *const gStatusConditionStringsTable[][2] =
     {gStatusConditionString_LoveJpn, gText_Love}
 };
 
+static void CB2_InitMyBattleTest(void)
+{
+    SetVBlankCallback(NULL);
+    SetHBlankCallback(NULL);
+
+    CpuFill32(0, (void *)VRAM, VRAM_SIZE);
+    ResetPaletteFade();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    ResetTasks();
+
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_BG0_ON);
+
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+
+    SetMainCallback2(CB2_MyBattleTest);
+}
+
+static void CB2_MyBattleTest(void)
+{
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    UpdatePaletteFade();
+}
+
 void CB2_InitBattle(void)
 {
     MoveSaveBlocks_ResetHeap();
@@ -618,8 +646,9 @@ void CB2_InitBattle(void)
     if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
     {
         HandleLinkBattleSetup();
-        SetMainCallback2(CB2_PreInitMultiBattle);
-        gBattleCommunication[MULTIUSE_STATE] = 0;
+        /* SetMainCallback2(CB2_PreInitMultiBattle); */
+	SetMainCallback2(CB2_InitMyBattleTest);
+	gBattleCommunication[MULTIUSE_STATE] = 0;
     }
     else
     {
