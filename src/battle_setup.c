@@ -199,7 +199,7 @@ static void Task_BattleStart(u8 taskId)
     case 1:
         if (IsBattleTransitionDone() == TRUE)
         {
-            HelpSystem_Enable();
+            /* HelpSystem_Enable(); */
             CleanupOverworldWindowsAndTilemaps();
             /* SetMainCallback2(CB2_InitBattle); */
 	    SetMainCallback2(CB2_InitMyBattleTest);

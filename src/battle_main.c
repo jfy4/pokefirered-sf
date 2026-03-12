@@ -633,6 +633,11 @@ void CB2_MyBattleTest(void)
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
+
+    if (JOY_NEW(B_BUTTON))
+    {
+        SetMainCallback2(gMain.savedCallback);
+    }
 }
 
 void CB2_InitBattle(void)
